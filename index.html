@@ -88,7 +88,8 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
 /* Step 1: the student scenario */
 .sim { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem; align-items: start; }
 @media (max-width: 760px) { .sim { grid-template-columns: minmax(0, 1fr); } }
-.scene { gap: 1.2rem; }
+.scene, .desk { gap: 1.2rem; }
+.desk { min-width: 0; }
 .scene p strong { color: var(--ink); font-weight: 700; }
 .status { display: flex; flex-wrap: wrap; gap: 1.75rem; font-family: var(--mono); font-weight: 700; }
 .status div { display: flex; flex-direction: column; }
@@ -97,7 +98,7 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
 .pips { display: flex; gap: 0.4rem; align-items: center; height: 2.9rem; }
 .pip { width: 1.05rem; height: 1.05rem; background: var(--navy); border: 2px solid var(--ink); }
 .pip.used { background: transparent; border-color: var(--muted); }
-.scene .problem { background: var(--navy); border: 3px solid var(--ink); box-shadow: var(--shadow); padding: 0.9rem 1rem; font-family: var(--mono); font-weight: 700; font-size: 0.95rem; color: var(--white); }
+.desk .problem { background: var(--navy); border: 3px solid var(--ink); box-shadow: var(--shadow); padding: 0.9rem 1rem; font-family: var(--mono); font-weight: 700; font-size: 0.95rem; color: var(--white); }
 .problem .k { display: block; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sky); margin-bottom: 0.3rem; }
 .notes { background: var(--white); color: var(--text); border: 3px solid var(--ink); box-shadow: var(--shadow); padding: 0.9rem 1rem; transform: rotate(-0.6deg); }
 .notes .k { display: block; font-family: var(--mono); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy); margin-bottom: 0.45rem; }
@@ -105,7 +106,7 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
 .notes li { position: relative; padding-left: 1.2rem; font-size: 0.95rem; line-height: 1.45; }
 .notes li::before { content: "\00bb"; position: absolute; left: 0; font-family: var(--mono); font-weight: 700; color: var(--navy); }
 .notes .gap { margin: 0.6rem 0 0; padding-top: 0.5rem; border-top: 2px dashed var(--ink); font-family: var(--mono); font-weight: 700; font-size: 0.9rem; color: var(--bad); }
-.scene .lead { color: var(--ink); font-weight: 700; }
+.desk .lead { color: var(--ink); font-weight: 700; }
 
 .chat { background: var(--white); border: 3px solid var(--ink); box-shadow: var(--shadow-2); display: flex; flex-direction: column; min-width: 0; }
 .chat-head { padding: 0.6rem 1rem; background: var(--navy); color: var(--white); border-bottom: 3px solid var(--ink); font-family: var(--mono); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
@@ -305,6 +306,9 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
           </ul>
           <p class="gap">Glucose also matters?? cAMP, CAP (missed this part)</p>
         </div>
+      </div>
+
+      <div class="desk stack">
         <p class="lead">You have read these notes three times, and you still cannot answer this:</p>
         <p class="problem"><span class="k">Likely exam question</span><i>E. coli</i> is grown with both glucose and lactose. Is the lac operon strongly expressed? Explain why.</p>
         <div class="status" aria-live="polite">
@@ -313,34 +317,33 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
             <span class="pips" id="pips" role="img" aria-label="5 messages left today"></span>
           </div>
         </div>
+        <div class="chat">
+          <div class="chat-head"><span>Campus AI tutor · Standard licence · <span id="mode">Scripted demo</span></span><span id="left-label">5 messages left today</span></div>
+          <div class="log" id="log" aria-live="polite">
+            <p class="msg hint" id="hint">Choose a question below to ask the tutor. The replies are scripted for this demo. Keep an eye on the message counter.</p>
+          </div>
+          <div class="asks" id="asks">
+            <form class="ask-form" id="ask-form" hidden>
+              <label class="sr" for="ask-input">Your question for the tutor</label>
+              <input id="ask-input" type="text" maxlength="300" autocomplete="off" placeholder="Type your own question">
+              <button class="send" type="submit" id="ask-send">Send</button>
+            </form>
+            <p id="asks-label">Ask the tutor</p>
+            <div class="chips" id="chips"></div>
+          </div>
+          <div class="limit" id="limit" hidden>
+            <div class="limit-banner"><b>You have reached your limit on the campus licence.</b> Upgrade to a personal plan for US$20 a month, or come back in 5 hours.</div>
+            <p><strong>Look at the clock.</strong> The lac operon took the last five messages you had, and two more topics are still unopened. What do you do now?</p>
+            <button class="choice" type="button" data-out="pay" aria-pressed="false">Pay the US$20</button>
+            <p class="outcome" id="out-pay" hidden>You can keep going tonight. For a student who already doubts they can afford to finish their degree, this is money taken from something else, and the charge comes back every month.</p>
+            <button class="choice" type="button" data-out="alt" aria-pressed="false">Look for other help</button>
+            <p class="outcome" id="out-alt" hidden>Office hours are closed. The tutoring centre is closed. A classmate mentions a free plan from another company, but you have never used it and you are not sure your instructor allows it in this course.</p>
+            <button class="choice" type="button" data-out="stop" aria-pressed="false">Stop and hope for the best</button>
+            <p class="outcome" id="out-stop" hidden>You go into the exam half sure about the lac operon and with two topics you never opened. A classmate with a paid plan kept asking until it made sense. The limit resets at 5:15 AM, when you should be asleep.</p>
+            <button class="linkish" type="button" id="restart">Start the scenario again</button>
+          </div>
+        </div>
         <p class="cite">An illustrative scenario. Real limits differ between tools and change often.</p>
-      </div>
-
-      <div class="chat">
-        <div class="chat-head"><span>Campus AI tutor · Standard licence · <span id="mode">Scripted demo</span></span><span id="left-label">5 messages left today</span></div>
-        <div class="log" id="log" aria-live="polite">
-          <p class="msg hint" id="hint">Choose a question below to ask the tutor. The replies are scripted for this demo. Keep an eye on the message counter.</p>
-        </div>
-        <div class="asks" id="asks">
-          <form class="ask-form" id="ask-form" hidden>
-            <label class="sr" for="ask-input">Your question for the tutor</label>
-            <input id="ask-input" type="text" maxlength="300" autocomplete="off" placeholder="Type your own question">
-            <button class="send" type="submit" id="ask-send">Send</button>
-          </form>
-          <p id="asks-label">Ask the tutor</p>
-          <div class="chips" id="chips"></div>
-        </div>
-        <div class="limit" id="limit" hidden>
-          <div class="limit-banner"><b>You have reached your limit on the campus licence.</b> Upgrade to a personal plan for US$20 a month, or come back in 5 hours.</div>
-          <p><strong>Look at the clock.</strong> The lac operon took the last five messages you had, and two more topics are still unopened. What do you do now?</p>
-          <button class="choice" type="button" data-out="pay" aria-pressed="false">Pay the US$20</button>
-          <p class="outcome" id="out-pay" hidden>You can keep going tonight. For a student who already doubts they can afford to finish their degree, this is money taken from something else, and the charge comes back every month.</p>
-          <button class="choice" type="button" data-out="alt" aria-pressed="false">Look for other help</button>
-          <p class="outcome" id="out-alt" hidden>Office hours are closed. The tutoring centre is closed. A classmate mentions a free plan from another company, but you have never used it and you are not sure your instructor allows it in this course.</p>
-          <button class="choice" type="button" data-out="stop" aria-pressed="false">Stop and hope for the best</button>
-          <p class="outcome" id="out-stop" hidden>You go into the exam half sure about the lac operon and with two topics you never opened. A classmate with a paid plan kept asking until it made sense. The limit resets at 5:15 AM, when you should be asleep.</p>
-          <button class="linkish" type="button" id="restart">Start the scenario again</button>
-        </div>
       </div>
     </div>
 
