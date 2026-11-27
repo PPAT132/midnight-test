@@ -293,7 +293,7 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
       <div class="chat">
         <div class="chat-head"><span>AI tutor · Free plan · <span id="mode">Scripted demo</span></span><span id="left-label">5 messages left today</span></div>
         <div class="log" id="log" aria-live="polite">
-          <p class="msg hint" id="hint">Tap a question below to ask it. These replies are scripted. Viewers signed in to Claude get a live tutor here instead. Keep an eye on the message counter.</p>
+          <p class="msg hint" id="hint">Tap a question below to ask the tutor. The replies are scripted for this demo. Keep an eye on the message counter.</p>
         </div>
         <div class="asks" id="asks">
           <form class="ask-form" id="ask-form" hidden>
@@ -538,7 +538,7 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
     { id: "iptg", q: "The practice exam mentions IPTG. What is it?", a: "IPTG is a lab-made inducer. Like allolactose it removes the repressor, but the cell cannot break it down, so the operon stays switched on." }
   ];
   var RULES = "You are an AI study tutor in a short role-play. A first-year university student is studying late at night for a biology midterm on the lac operon in E. coli. The student's notes already say that the lac operon is three genes (lacZ, lacY, lacA) switched on and off together, that a repressor keeps them off without lactose and lets go when lactose is present, and that glucose matters in a way the student did not catch. Build on those notes. Reply to the student's latest message accurately and clearly in at most 70 words of plain text, with no Markdown, headings or lists. Explain one idea at a time and answer only what was asked. If a message is not about studying, steer back to the lac operon in one sentence.";
-  var HINT_SCRIPTED = "Tap a question below to ask it. These replies are scripted. Viewers signed in to Claude get a live tutor here instead. Keep an eye on the message counter.";
+  var HINT_SCRIPTED = "Tap a question below to ask the tutor. The replies are scripted for this demo. Keep an eye on the message counter.";
   var HINT_LIVE = "Type your own question or tap a suggestion. This tutor is live and answers through your Claude account. Keep an eye on the message counter.";
   var MAX = 5, START_MIN = 23 * 60 + 40, STEP_MIN = 7;
   var used = [], turns = [], count = 0, live = null, busy = false;

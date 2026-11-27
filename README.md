@@ -19,14 +19,9 @@ Open `index.html` in a browser. There is no build step, no backend and no depend
 
 ## How the tutor works
 
-The tutor in step 1 has two modes, chosen automatically.
+The tutor in step 1 is scripted: the reader picks from fixed questions and gets fixed answers, so the page works for anyone with no account. The 5-message limit is part of the role-play.
 
-| Mode | When | What happens |
-|---|---|---|
-| Live | The page is opened as a Claude artifact by someone signed in to Claude | Free typing. Answers come from Claude through `window.claude.use("sample")`, on the viewer's own account. No API key is stored anywhere. |
-| Scripted | Everywhere else, including this file opened locally | Fixed questions with fixed answers. |
-
-The 5-message limit is part of the role-play in both modes.
+The same file also runs as a Claude artifact. There, for a viewer signed in to Claude, a text box appears and answers come from Claude through `window.claude.use("sample")` on the viewer's own account. No API key is stored anywhere. Outside that host the live code never runs.
 
 ## Code map
 
@@ -41,4 +36,4 @@ Answers to the check are kept in `localStorage` only.
 
 ## Publishing
 
-The hosted version is a Claude artifact. That copy is the same file without the outer `<!doctype>`, `<html>`, `<head>` and `<body>` tags, which the artifact host adds itself.
+Hosted with GitHub Pages from the `main` branch, root folder. Pushing to `main` updates the site.
