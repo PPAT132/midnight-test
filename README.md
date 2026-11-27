@@ -15,7 +15,7 @@ An equity check for campus AI licence decisions. Final product for BET 360 (Desi
 
 ## Run it
 
-Open `index.html` in a browser. There is no build step, no backend and no dependencies. Fonts load from Google Fonts and fall back to system fonts offline.
+Open `index.html` in a browser. There is no build step, no backend and no dependencies. It uses system fonts only, so it works offline.
 
 ## How the tutor works
 
@@ -32,7 +32,7 @@ The 5-message limit is part of the role-play in both modes.
 
 Everything is in `index.html`.
 
-- `<style>`: design tokens are the CSS variables on `:root`, with a dark theme below them. Restyling mostly means changing those variables and the font link.
+- `<style>`: design tokens are the CSS variables on `:root` (paper, navy, sky, ink, fonts, hard shadows), following the look of patrickmxma.com. Step 1 is a dark navy band (`.night`) on purpose. Restyling mostly means changing those variables.
 - `PROMPTS`, `RULES`: the scripted questions and the instruction given to the live tutor.
 - `AREAS`: the twelve check questions, their course concepts and the action shown for each.
 - `compute()`: scoring. Yes is 2, Partly is 1, No and We don't know are 0. Pass needs 19 of 24 with no area below 2.
