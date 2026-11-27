@@ -8,10 +8,10 @@ An equity check for campus AI licence decisions. Final product for BET 360 (Desi
 
 ## What it does
 
-1. **Be the student.** A two-minute role-play. You have 5 free messages left to study the lac operon before a 9 AM exam. When they run out, you see what the university's licence report recorded: a login, and nothing about the unfinished study session.
+1. **Be the student.** A two-minute role-play. You have 5 messages left today on the AI tutor your university provides, and a 9 AM exam on the lac operon. When they run out, you see what the university's licence report recorded: a login, and nothing about the unfinished study session.
 2. **Run the check.** Twelve questions in six areas, each tied to a course concept (market failure, interdependence, Manzini and equifinality, humanity-centred design and holism, regulation and leverage points, test and refine). The result lists actions to take before renewal and carries an expiry date, because AI tools change within months.
-3. **See the path.** The theory of change and the four areas of the Transition Design framework.
-4. **Who it is built around.** Microsoft's three inclusive design principles applied to exclusion by cost.
+3. **See the path.** A theory of change (strategies, short-term, interim and long-term outcomes, goal, assumptions) and the four areas of the Transition Design framework.
+4. **Inclusive design.** Microsoft's three inclusive design principles applied to exclusion by cost, and three steps for taking the check to a renewal meeting.
 
 ## Run it
 
@@ -30,9 +30,10 @@ Everything is in `index.html`.
 - `<style>`: design tokens are the CSS variables on `:root` (paper, navy, sky, ink, fonts, hard shadows), following the look of patrickmxma.com. Restyling mostly means changing those variables.
 - `PROMPTS`, `RULES`: the scripted questions and the instruction given to the live tutor.
 - `AREAS`: the twelve check questions, their course concepts and the action shown for each.
-- `compute()`: scoring. Yes is 2, Partly is 1, No and We don't know are 0. Pass needs 19 of 24 with no area below 2.
+- `compute()`: scoring. Yes is 2, Partly is 1, No and We don't know are 0. A pass needs at least 19 of 24 and no area marked Gap (an area scoring below 2 of 4).
+- `dates()`: the result expires four months after the last answer was given.
 
-Answers to the check are kept in `localStorage` only.
+Answers to the check and the date they were given are kept in `localStorage` only. "Clear answers and start again" removes them.
 
 ## Publishing
 

@@ -1,6 +1,11 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}img{max-width:100%}</style></head><body><title>The Midnight Test</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Midnight Test</title>
 <style>
+body { margin: 0; } img { max-width: 100%; }
 /* Layout: neo-brutalist, after patrickmxma.com. Paper ground with a faint grid, black 3px rules, hard offset shadows, square corners.
    A single look by design, so there is no separate dark theme. */
 :root {
@@ -14,7 +19,7 @@
   --pale: #e2edf6;
   --ice: #d2e6f2;
   --grid: rgba(16, 42, 98, 0.08);
-  --ok: #1d7a46;
+  --ok: #1b7442;
   --ok-soft: #d9f0e1;
   --warn: #8a5a00;
   --warn-soft: #fbeecb;
@@ -104,7 +109,8 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
 
 .chat { background: var(--white); border: 3px solid var(--ink); box-shadow: var(--shadow-2); display: flex; flex-direction: column; min-width: 0; }
 .chat-head { padding: 0.6rem 1rem; background: var(--navy); color: var(--white); border-bottom: 3px solid var(--ink); font-family: var(--mono); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-#mode { background: var(--sky); color: var(--ink); padding: 0 0.35rem; }
+#mode { background: var(--sky); color: var(--ink); padding: 0 0.35rem; white-space: nowrap; }
+@media (max-width: 760px) { .chat-head { position: sticky; top: 0; z-index: 2; } }
 .log { padding: 1rem; display: flex; flex-direction: column; gap: 0.8rem; min-height: 9rem; }
 .msg { max-width: 90%; padding: 0.55rem 0.8rem; font-size: 0.95rem; overflow-wrap: anywhere; border: 2px solid var(--ink); color: var(--ink); }
 .msg.you { align-self: flex-end; background: var(--sky); box-shadow: var(--shadow-sm); }
@@ -139,7 +145,7 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
 .report dt, .report dd { margin: 0; padding-bottom: 0.5rem; border-bottom: 1px dashed var(--ink); }
 .report dd { text-align: right; }
 .report dd.none { color: var(--bad); }
-.reveal .big { font-family: var(--display); font-size: clamp(1.4rem, 3.5vw, 1.9rem); line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); }
+.reveal .big { font-family: var(--display); font-weight: 700; font-size: clamp(1.4rem, 3.5vw, 1.9rem); line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); }
 .btn { display: inline-block; background: var(--navy); color: var(--white); border: 3px solid var(--ink); box-shadow: var(--shadow-sm); padding: 0.55rem 1rem; font-family: var(--mono); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; }
 .btn.ghost { background: var(--white); color: var(--ink); }
 .btn:hover { background: var(--sky); color: var(--ink); }
@@ -161,9 +167,9 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
 .opts input:checked + span { background: var(--navy); color: var(--white); box-shadow: 2px 2px 0 var(--ink); }
 .opts input:focus-visible + span { outline: 3px solid var(--navy); outline-offset: 3px; }
 
-.result { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1rem); background: var(--white); border: 3px solid var(--ink); box-shadow: var(--shadow-2); padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; margin-right: 13px; }
+.result { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1rem); background: var(--white); border: 3px solid var(--ink); box-shadow: var(--shadow-2); padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; margin-right: 13px; scroll-margin-top: 1rem; }
 @media (max-width: 860px) { .result { position: static; } }
-.verdict { font-family: var(--display); font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); }
+.verdict { font-family: var(--display); font-weight: 700; font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); }
 .verdict.ok { color: var(--ok); } .verdict.warn { color: var(--warn); } .verdict.bad { color: var(--bad); }
 .progress { font-family: var(--mono); font-weight: 700; font-size: 0.8rem; }
 .expiry { font-family: var(--mono); font-weight: 700; font-size: 0.8rem; background: var(--ice); border: 2px dashed var(--ink); padding: 0.5rem 0.7rem; }
@@ -203,6 +209,35 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
 }
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.5rem; }
 .two.quad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.two.tri { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 860px) { .two.tri { grid-template-columns: minmax(0, 1fr); } }
+.tc { display: flex; flex-direction: column; gap: 2.1rem; }
+.tc-row { position: relative; display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 1rem; align-items: stretch; }
+.tc-row:not(:first-child)::before { content: "\2193"; position: absolute; left: calc(10.5rem + 1rem); right: 0; top: -1.85rem; text-align: center; font-family: var(--mono); font-weight: 700; font-size: 1.2rem; color: var(--ink); }
+.tc-label { background: var(--sky); border: 3px solid var(--ink); padding: 0.55rem 0.65rem; font-family: var(--display); font-weight: 700; font-size: 0.95rem; line-height: 1.15; text-transform: uppercase; letter-spacing: -0.02em; color: var(--ink); display: flex; flex-direction: column; justify-content: center; gap: 0.25rem; }
+.tc-label small { font-family: var(--mono); font-weight: 700; font-size: 0.68rem; letter-spacing: 0.04em; color: var(--navy); }
+.tc-label.goal { background: var(--navy); color: var(--white); } .tc-label.goal small { color: var(--sky); }
+.tc-cells { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
+.tc-cells.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tc-box { background: var(--white); border: 2px solid var(--ink); box-shadow: var(--shadow-sm); padding: 0.7rem 0.8rem; font-size: 0.9rem; display: flex; flex-direction: column; gap: 0.55rem; min-width: 0; }
+.tc-box h4 { display: flex; gap: 0.5rem; align-items: baseline; color: var(--ink); }
+.tc-box h4 b, .tc-box b.n { background: var(--navy); color: var(--white); font-family: var(--mono); font-weight: 700; padding: 0 0.35rem; }
+.tc-box b.n { margin-right: 0.45rem; font-size: 0.85rem; }
+.tc-box ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+.tc-box li { position: relative; padding-left: 1.1rem; }
+.tc-box li::before { content: "\00bb"; position: absolute; left: 0; font-family: var(--mono); font-weight: 700; color: var(--navy); }
+.tc-box .ind { margin-top: auto; border-top: 2px dashed var(--ink); padding-top: 0.45rem; font-size: 0.85rem; color: var(--muted); }
+.tc-box .ind span { display: block; font-family: var(--mono); font-weight: 700; font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy); }
+.tc-box.goal { background: var(--navy); color: var(--white); font-weight: 700; font-size: 1rem; }
+.tc-box.goal em { color: var(--sky); font-style: normal; }
+.tc-loop { background: var(--ice); border: 3px dashed var(--ink); padding: 0.75rem 0.9rem; font-size: 0.95rem; }
+.tc-loop b { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--navy); margin-right: 0.6rem; }
+.tc-loop b::before { content: "\21BB  "; }
+@media (max-width: 760px) {
+  .tc-row { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+  .tc-row:not(:first-child)::before { left: 0; }
+  .tc-cells.three { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 640px) { .two.quad { grid-template-columns: minmax(0, 1fr); } }
 .item { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; background: var(--white); border: 3px solid var(--ink); border-left-width: 10px; border-left-color: var(--navy); box-shadow: var(--shadow-sm); padding: 0.9rem 1rem; }
 .item:nth-child(even) { border-left-color: var(--sky); }
@@ -223,7 +258,8 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
 @media (prefers-reduced-motion: no-preference) { .msg { animation: rise 0.2s ease-out; } }
 @keyframes rise { from { transform: translateY(6px); } to { transform: none; } }
 </style>
-
+</head>
+<body>
 <header class="band hero">
   <div class="wrap">
     <p class="tag-box">BET 360 / Final product</p>
@@ -231,16 +267,21 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
     <p class="sub">An equity check for campus AI licence decisions</p>
     <p class="lede">Before your university buys or renews an AI tool, ask one question. Can a student who cannot pay for a subscription still finish studying the night before an exam?</p>
     <p class="byline">For university IT, teaching and learning teams, and student government. About 10 minutes. A prototype by Patrick Ma for BET 360, University of Waterloo, Fall 2026.</p>
+    <div class="two tri frame">
+      <div class="item"><h4>The problem</h4><p>Advanced AI study support is fully available only to students who can pay about US$20 a month. Campus AI services give every student an account and then count logins, so nobody sees who runs out of help.</p></div>
+      <div class="item"><h4>Who it affects</h4><p>Undergraduates at Canadian universities who cannot afford a paid AI subscription. They work shifts, wait on student aid or pay international fees, and they reach a limit first with the fewest other options.</p></div>
+      <div class="item"><h4>The question</h4><p>How might we design for equitable access to advanced AI learning support in Canadian universities' campus AI services for these students?</p></div>
+    </div>
     <ol class="steps">
-      <li><a href="#student"><span>Be the student<small>Study with a free plan at 11:40 PM</small></span></a></li>
+      <li><a href="#student"><span>Be the student<small>Study on the campus AI tool at 11:40 PM</small></span></a></li>
       <li><a href="#check"><span>Run the check<small>Twelve questions about your campus</small></span></a></li>
       <li><a href="#change"><span>See the path<small>The theory of change behind it</small></span></a></li>
-      <li><a href="#design"><span>Who it is built around<small>The inclusive design choices</small></span></a></li>
+      <li><a href="#design"><span>Inclusive design<small>Who it is built around</small></span></a></li>
     </ol>
     <div class="facts">
-      <div class="fact"><b>95%</b><span>of UK undergraduates surveyed in 2026 said they use generative AI (Stephenson &amp; Armstrong, 2026).</span></div>
-      <div class="fact"><b>38%</b><span>of those students said their university provides AI tools (Stephenson &amp; Armstrong, 2026).</span></div>
-      <div class="fact"><b>24%</b><span>of 8,397 students at 20 Canadian universities disagreed that they had the financial resources to finish their program (Canadian University Survey Consortium, 2026).</span></div>
+      <div class="fact"><b>95%</b><span>of UK undergraduates in HEPI's 2026 survey said they use AI in at least one way (Stephenson &amp; Armstrong, 2026).</span></div>
+      <div class="fact"><b>38%</b><span>of students in the same survey said their university provides generative AI tools (Stephenson &amp; Armstrong, 2026).</span></div>
+      <div class="fact"><b>24%</b><span>of 8,397 students at 20 Canadian universities disagreed or strongly disagreed that they had the financial resources to finish their program (Canadian University Survey Consortium, 2026).</span></div>
       <div class="fact"><b>US$20</b><span>a month is the listed price of one common paid plan with higher usage limits (Anthropic, n.d.).</span></div>
     </div>
   </div>
@@ -253,7 +294,7 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
         <p class="tag-box">Step 01</p>
         <h2 class="boxed sky" id="student-h" aria-label="Be the student">Be_the_<wbr>Student</h2>
         <p class="sub">It is late, and the exam is at 9:00 AM.</p>
-        <p><strong>A two-minute role-play.</strong> For this step you are one of your students. Your biology midterm covers the lac operon. You work evening shifts, so office hours and the tutoring centre had closed by the time you got home. All you have is your notes and the <strong>free plan</strong> of an AI tutor, and an earlier topic took most of today's messages.</p>
+        <p><strong>A two-minute role-play.</strong> For this step you are one of your students. Your biology midterm covers the lac operon. You work evening shifts, so office hours and the tutoring centre had closed by the time you got home. All you have is your notes and the <strong>AI tutor your university provides</strong>. Its licence gives each student a small daily allowance, and an earlier topic took most of today's messages.</p>
         <div class="notes">
           <span class="k">Your lecture notes</span>
           <ul>
@@ -268,17 +309,17 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
         <p class="problem"><span class="k">Likely exam question</span><i>E. coli</i> is grown with both glucose and lactose. Is the lac operon strongly expressed? Explain why.</p>
         <div class="status" aria-live="polite">
           <div><span class="k">Time</span><span class="v" id="clock">11:40 PM</span></div>
-          <div><span class="k">Free messages left</span>
-            <span class="pips" id="pips" role="img" aria-label="5 free messages left"></span>
+          <div><span class="k">Messages left today</span>
+            <span class="pips" id="pips" role="img" aria-label="5 messages left today"></span>
           </div>
         </div>
         <p class="cite">An illustrative scenario. Real limits differ between tools and change often.</p>
       </div>
 
       <div class="chat">
-        <div class="chat-head"><span>AI tutor · Free plan · <span id="mode">Scripted demo</span></span><span id="left-label">5 messages left today</span></div>
+        <div class="chat-head"><span>Campus AI tutor · Standard licence · <span id="mode">Scripted demo</span></span><span id="left-label">5 messages left today</span></div>
         <div class="log" id="log" aria-live="polite">
-          <p class="msg hint" id="hint">Tap a question below to ask the tutor. The replies are scripted for this demo. Keep an eye on the message counter.</p>
+          <p class="msg hint" id="hint">Choose a question below to ask the tutor. The replies are scripted for this demo. Keep an eye on the message counter.</p>
         </div>
         <div class="asks" id="asks">
           <form class="ask-form" id="ask-form" hidden>
@@ -290,14 +331,14 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
           <div class="chips" id="chips"></div>
         </div>
         <div class="limit" id="limit" hidden>
-          <div class="limit-banner"><b>You have reached today's free limit.</b> Upgrade for US$20 a month, or come back in 5 hours.</div>
-          <p><strong>Look at the exam question again.</strong> Could you answer it tomorrow without help? Two more topics are still unopened. What do you do now?</p>
+          <div class="limit-banner"><b>You have reached your limit on the campus licence.</b> Upgrade to a personal plan for US$20 a month, or come back in 5 hours.</div>
+          <p><strong>Look at the clock.</strong> The lac operon took the last five messages you had, and two more topics are still unopened. What do you do now?</p>
           <button class="choice" type="button" data-out="pay" aria-pressed="false">Pay the US$20</button>
           <p class="outcome" id="out-pay" hidden>You can keep going tonight. For a student who already doubts they can afford to finish their degree, this is money taken from something else, and the charge comes back every month.</p>
           <button class="choice" type="button" data-out="alt" aria-pressed="false">Look for other help</button>
-          <p class="outcome" id="out-alt" hidden>Office hours are closed. The tutoring centre is closed. There may be a campus AI tool, but nobody showed you how to use it and you are not sure your instructor allows it in this course.</p>
+          <p class="outcome" id="out-alt" hidden>Office hours are closed. The tutoring centre is closed. A classmate mentions a free plan from another company, but you have never used it and you are not sure your instructor allows it in this course.</p>
           <button class="choice" type="button" data-out="stop" aria-pressed="false">Stop and hope for the best</button>
-          <p class="outcome" id="out-stop" hidden>You go into the exam half sure about the lac operon and with two topics you never opened. A classmate with a paid plan kept asking until it made sense.</p>
+          <p class="outcome" id="out-stop" hidden>You go into the exam half sure about the lac operon and with two topics you never opened. A classmate with a paid plan kept asking until it made sense. The limit resets at 5:15 AM, when you should be asleep.</p>
           <button class="linkish" type="button" id="restart">Start the scenario again</button>
         </div>
       </div>
@@ -316,7 +357,7 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
       </div>
       <div class="stack">
         <p class="big">The login was counted. The unfinished study session was never seen.</p>
-        <p>A free account for every student is equal treatment. It does not give every student an equal chance to practise. The check below looks for the difference on your campus.</p>
+        <p>An account for every student is equal treatment. It does not give every student an equal chance to practise. The check below looks for the difference on your campus.</p>
         <p><a class="btn" href="#check">Run the check for your campus</a></p>
       </div>
     </div>
@@ -329,7 +370,7 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
       <p class="tag-box">Step 02</p>
       <h2 class="boxed" id="check-h" aria-label="Run the check">Run_the_<wbr>Check</h2>
       <p class="sub">Twelve questions to ask before the contract is signed</p>
-      <p class="prose">Answer for the AI tool your campus provides or is about to buy. Choose "We don't know" whenever nobody in the room could answer with evidence. Each of the six areas applies a concept from BET 360, shown above its name. Each action in your result is labelled with one of Buchanan's (2001) four orders of design: communication, product, service or system (University of Waterloo, n.d.-a).</p>
+      <p class="prose">Answer for the AI tool your campus provides or is about to buy. Choose "We don't know" whenever nobody in the room could answer with evidence. Each of the six areas applies a concept from BET 360, shown above its name. Each action in your result is labelled with one of Buchanan's (2001) four orders of design: communication, product, service or system (University of Waterloo, n.d.‑a).</p>
     </div>
     <div class="check-grid">
       <form class="stack-lg" id="check-form" novalidate></form>
@@ -337,6 +378,7 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
         <p class="eyebrow" id="result-h">Your result</p>
         <p class="verdict" id="verdict">Answer the questions to see where your campus stands.</p>
         <p class="progress" id="progress">0 of 12 answered</p>
+        <p class="cite">How the score works: Yes scores 2, Partly scores 1, and No or We don't know scores 0. A pass needs at least 19 of 24 and no area marked Gap.</p>
         <p class="expiry" id="expiry" hidden></p>
         <div class="meters" id="meters"></div>
         <p class="unknown" id="unknown" hidden></p>
@@ -349,6 +391,7 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
           <span id="copy-state" role="status"></span>
         </div>
         <textarea id="summary-text" hidden readonly aria-label="Summary text"></textarea>
+        <button class="linkish" type="button" id="clear">Clear answers and start again</button>
       </aside>
     </div>
   </div>
@@ -360,75 +403,82 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
       <p class="tag-box">Step 03</p>
       <h2 class="boxed sky" id="change-h" aria-label="See the path">See_the_<wbr>Path</h2>
       <p class="sub">How one renewal meeting leads to a fairer campus</p>
-      <p class="prose">This theory of change starts from the future we want and works back to the first step. The licence renewal is the leverage point, a place where one small shift changes the whole system (Meadows, 1999). This single decision sets the limits, the price and the rules for every student at once. Following the Transition Design approach, the plan covers several horizons of time and links things a campus already has, such as library help, course outlines and student surveys, into steps toward a larger vision (Irwin et al., 2015, as cited in Escobar, 2018).</p>
+      <p class="prose">This theory of change starts from the goal and works back to the first step. It reads from top to bottom: we take these actions so that these outcomes become possible and lead to the goal. The licence renewal is the leverage point, a place where one small shift changes the whole system (Meadows, 1999). This single decision sets the limits, the price and the rules for every student at once. Following the Transition Design approach, the plan covers several horizons of time and links things a campus already has, such as library help, course outlines and student surveys, into steps toward a larger vision (Irwin et al., 2015, as cited in Escobar, 2018).</p>
     </div>
 
-    <div class="toc" role="group" aria-label="Theory of change, read from today to the long-term vision">
-      <div class="toc-col">
-        <h3><small>Today</small>The problem</h3>
-        <ul>
-          <li>Advanced AI study support depends on who can pay.</li>
-          <li>Universities count accounts and logins.</li>
-          <li>Students see the contract after it is signed.</li>
-        </ul>
+    <div class="tc" role="group" aria-label="Theory of change, read from the strategies down to the goal">
+      <div class="tc-row">
+        <div class="tc-label"><small>What we do</small>Strategies and activities</div>
+        <div class="tc-cells three">
+          <div class="tc-box strat"><h4><b>1</b>See the limit</h4><ul>
+            <li>Run the Midnight Test every term and before every renewal.</li>
+            <li>Have staff study as a student would before each exam period.</li>
+            <li>Ask the vendor for data on who hits a limit, and when.</li></ul></div>
+          <div class="tc-box strat"><h4><b>2</b>Decide with students</h4><ul>
+            <li>Seat a paid student panel in the renewal decision.</li>
+            <li>Give students a private way to raise cost concerns.</li>
+            <li>Share the contract terms before they are signed.</li></ul></div>
+          <div class="tc-box strat"><h4><b>3</b>Open more than one route</h4><ul>
+            <li>Offer a top-up pool with no proof of hardship.</li>
+            <li>State AI rules in every course outline.</li>
+            <li>Hold hands-on help sessions at the library.</li></ul></div>
+        </div>
       </div>
-      <div class="toc-col">
-        <h3><small>What we do</small>Activities</h3>
-        <ul>
-          <li>Run the Midnight Test every term and before every renewal.</li>
-          <li>Have staff study as a student would before each exam period.</li>
-          <li>Seat a paid student panel in the decision.</li>
-          <li>Offer a top-up pool with no proof of hardship.</li>
-          <li>State AI rules in every course outline.</li>
-          <li>Hold hands-on help sessions.</li>
-        </ul>
+      <div class="tc-row">
+        <div class="tc-label"><small>This academic year</small>Short-term outcomes</div>
+        <div class="tc-cells three">
+          <div class="tc-box"><p><b class="n">1</b>Decision-makers can see where and when students get stuck.</p><p class="ind"><span>Indicator</span>Fewer "We don't know" answers on the check each term.</p></div>
+          <div class="tc-box"><p><b class="n">2</b>Students with limited finances shape the contract before it is signed.</p><p class="ind"><span>Indicator</span>Paid student seats on the panel, and equity terms written into the contract.</p></div>
+          <div class="tc-box"><p><b class="n">3</b>Students know what they may use, how to use it and where to go when a limit arrives.</p><p class="ind"><span>Indicator</span>Course outlines with an AI rule, top-up requests met, and attendance at help sessions.</p></div>
+        </div>
       </div>
-      <div class="toc-col">
-        <h3><small>This academic year</small>First changes</h3>
-        <ul>
-          <li>Decision-makers can see where students get stuck.</li>
-          <li>Students with limited finances shape the contract.</li>
-          <li>Students know what they are allowed to use.</li>
-        </ul>
+      <div class="tc-row">
+        <div class="tc-label"><small>In 1 to 3 years</small>Interim outcomes</div>
+        <div class="tc-cells">
+          <div class="tc-box wide"><ul class="tc-list">
+            <li>Licences are judged on finished study tasks and carry equity terms.</li>
+            <li>Several support routes stay open after hours.</li>
+            <li>The check keeps pace as AI tools change.</li></ul>
+            <p class="ind"><span>Indicator</span>The campus score on the Midnight Test rises from term to term, and more students report finishing a study session without hitting a limit.</p></div>
+        </div>
       </div>
-      <div class="toc-col">
-        <h3><small>In 1 to 3 years</small>Lasting changes</h3>
-        <ul>
-          <li>Licences are judged on finished study tasks and carry equity terms.</li>
-          <li>Several support routes stay open after hours.</li>
-          <li>The check keeps pace as AI tools change.</li>
-          <li>The gap in practice time between students narrows.</li>
-        </ul>
+      <div class="tc-row">
+        <div class="tc-label"><small>In 3 to 5 years</small>Long-term outcomes</div>
+        <div class="tc-cells">
+          <div class="tc-box wide"><ul class="tc-list">
+            <li>The gap in practice time between students who pay and students who cannot narrows.</li>
+            <li>Other campuses adopt the check, and equity terms become a normal part of AI licences.</li></ul>
+            <p class="ind"><span>Indicator</span>Student surveys show no difference in access to AI study support by financial need.</p></div>
+        </div>
       </div>
-      <div class="toc-col vision">
-        <h3><small>By 2035</small>The vision</h3>
-        <ul>
-          <li>AI learning support is shared campus infrastructure, <em>like the library</em>. Whether a student can finish studying does not depend on what they can pay.</li>
-        </ul>
+      <div class="tc-row">
+        <div class="tc-label goal"><small>By 2035</small>Goal</div>
+        <div class="tc-cells">
+          <div class="tc-box wide goal"><p>AI learning support is shared campus infrastructure, <em>like the library</em>. Whether a student can finish studying does not depend on what they can pay.</p></div>
+        </div>
       </div>
+      <p class="tc-loop"><b>Every term</b>The result expires and the test is run again by students and by staff. What it finds sets the activities for the next term, so the plan is corrected by feedback and is never fixed once (Dzombak et al., 2014; University of Waterloo, n.d.‑d).</p>
     </div>
 
     <div class="stack">
       <h3>What has to be true for this to work</h3>
-      <ul class="assume">
-        <li>More access helps only when the tool supports learning. In one study, students with an unguided AI tutor did better in practice and worse on a later test without it (Bastani et al., 2025). The check asks about finished study tasks for this reason.</li>
-        <li>Universities can find the budget, and vendors will negotiate limits and terms.</li>
-        <li>Students take part when they are paid for their time and can raise cost concerns in private.</li>
-        <li>No result stays true for long. AI tools, limits and prices change within months, so the test is repeated every term by students and by staff.</li>
-        <li>The pattern in UK and Ontario surveys holds on other Canadian campuses. This needs local evidence, which the check starts to collect.</li>
-      </ul>
+      <div class="two tri">
+        <div class="item"><h4>About the goal</h4><p>More access helps only when the tool supports learning. In one study, students with an unguided AI tutor did better in practice and worse on a later test without it (Bastani et al., 2025). The check asks about finished study tasks for this reason.</p><p>The pattern in UK and Ontario surveys holds on other Canadian campuses. This needs local evidence, which the check starts to collect.</p></div>
+        <div class="item"><h4>About the strategies</h4><p>Universities can find the budget, and vendors will negotiate limits and terms.</p><p>Students take part when they are paid for their time and can raise cost concerns in private.</p></div>
+        <div class="item"><h4>About the outcomes</h4><p>No result stays true for long. AI tools, limits and prices change within months, so the test is repeated every term.</p><p>Outside forces can help or block the plan. Shared licences across universities would help. Tighter free limits, higher prices or budget cuts would set it back.</p></div>
+      </div>
     </div>
 
     <div class="stack">
       <h3>The four areas of Transition Design in this tool</h3>
-      <p class="prose cite">The four areas of the Transition Design framework (Irwin et al., 2022; University of Waterloo, n.d.-f).</p>
+      <p class="prose cite">The four areas of the Transition Design framework (Irwin et al., 2022; University of Waterloo, n.d.‑f).</p>
       <div class="two quad">
-        <div class="item"><h4>Visions for transition</h4><p>A campus where AI study support is a commons. Students borrow it the way they borrow a library book, and nobody is asked what they can afford.</p></div>
-        <div class="item"><h4>Theories of change</h4><p>Change the feedback the system listens to. When renewal depends on finished study tasks, every other part of the system has a reason to notice the student at midnight.</p></div>
-        <div class="item"><h4>Posture and mindset</h4><p><strong>From</strong> "everyone has a free account, so access is equal" <strong>to</strong> "access means being able to finish the task". This belief sits at the mental-model layer of the iceberg, where change has the most leverage (University of Waterloo, n.d.-e). Step 1 asks decision-makers to feel it before they score anything.</p></div>
-        <div class="item"><h4>New ways of designing</h4><p>Buying software becomes a design act shared with students. Small, local and open options sit beside the vendor's tool, so that support survives a price change (Manzini, 2013).</p></div>
+        <div class="item"><h4>Visions for transition</h4><p>A campus where AI study support is a commons. Students borrow it the way they borrow a library book, and nobody is asked what they can afford. The chart above names this goal for 2035 and works back from it to the actions of this term.</p></div>
+        <div class="item"><h4>Theories of change</h4><p>Change the feedback the system listens to. When renewal depends on finished study tasks, every other part of the system has a reason to notice the student at midnight. The theory is tested as well as stated: each strategy has an indicator, and the check is repeated every term.</p></div>
+        <div class="item"><h4>Posture and mindset</h4><p><strong>From</strong> "every student has an account, so access is equal" <strong>to</strong> "access means being able to finish the task." The first belief sits at the mental-model layer of the iceberg, where change has the most leverage (University of Waterloo, n.d.‑e). Step 1 asks decision-makers to feel it before they score anything, and the check treats "We don't know" as a finding instead of a failure.</p></div>
+        <div class="item"><h4>New ways of designing</h4><p>Buying software becomes a design act shared with students. Following Manzini's (2013) small, local, open and connected scenario, small and local options sit beside the vendor's tool, so that support survives a price change. The tool is built the same way: one page, no account, and any campus can run it at its own renewal meeting.</p></div>
       </div>
-      <p class="prose">The shift also follows Scharmer's stages of system evolution in learning. Counting logins belongs to an output-centric system. Asking whether students finished is outcome- and user-centric. Deciding the contract together with students is co-creative (Scharmer &amp; Presencing Institute, 2019).</p>
+      <p class="prose">The shift also follows Scharmer's stages of system evolution in learning. Counting logins belongs to an output-centric system. Asking whether students finished is outcome- and user-centric. Deciding the contract together with students is co-creative (Scharmer &amp; Presencing Institute, 2019, as cited in University of Waterloo, n.d.‑f).</p>
     </div>
   </div>
 </section>
@@ -439,11 +489,11 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
       <p class="tag-box">Step 04</p>
       <h2 class="boxed" id="design-h" aria-label="Inclusive design">Inclusive_<wbr>Design</h2>
       <p class="sub">Built around the student who runs out first</p>
-      <p class="prose">The tool follows the three principles of Microsoft's inclusive design approach (Microsoft Design, 2016; University of Waterloo, n.d.-g). Inclusive design treats exclusion as a mismatch between a person and their environment, never as a flaw in the person. The principles were written with disability in mind. This tool applies them to exclusion by cost, where the mismatch comes from a tool built on the assumption that every student can pay.</p>
+      <p class="prose">The tool follows the three principles of Microsoft's inclusive design approach (Microsoft Design, 2016; University of Waterloo, n.d.‑g). Inclusive design treats exclusion as a mismatch between a person and their environment, never as a flaw in the person. The principles were written with disability in mind. This tool applies them to exclusion by cost, where the mismatch comes from a tool built on the assumption that every student can pay.</p>
     </div>
     <div class="two">
       <div class="item"><h4>Recognize exclusion</h4><p>A usage limit is a point of exclusion that the people who buy the tool never meet, and no report records it. As with the gender data gap, nobody intends the exclusion. The data is never collected (Criado Perez, 2019). Step 1 makes decision-makers meet the limit themselves.</p></div>
-      <div class="item"><h4>Learn from diversity</h4><p>Students who work shifts, share a computer or pay international fees are the edge cases, and their needs often reveal what many other students need too (University of Waterloo, n.d.-g). The check asks whether they were in the room, and whether they were paid.</p></div>
+      <div class="item"><h4>Learn from diversity</h4><p>Students who work shifts, share a computer or pay international fees are the edge cases, and their needs often reveal what many other students need too (University of Waterloo, n.d.‑g). The check asks whether they were in the room, and whether they were paid.</p></div>
       <div class="item"><h4>Solve for one, extend to many</h4><p>A campus that works for one student at midnight with no money to spare also works for every student in exam week.</p></div>
     </div>
     <div class="stack">
@@ -471,6 +521,16 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
       <h3>The tool follows its own advice</h3>
       <p class="prose">It needs no account and stores nothing outside your browser. It works on a phone and with a keyboard alone, and it is written in plain language so that a student representative and a procurement officer can use it at the same table.</p>
     </div>
+
+    <div class="stack">
+      <h3>Take it to the renewal meeting</h3>
+      <p class="prose">A licence report counts accounts and logins. The Midnight Test asks what it leaves out: could a student who cannot pay still finish studying?</p>
+      <div class="two tri">
+        <div class="item"><h4>1. Share it</h4><p>Send this page to everyone who decides on the renewal, and ask them to do Step 1 first. It takes two minutes.</p></div>
+        <div class="item"><h4>2. Check together</h4><p>Fill in the check together. Have students on financial aid and students with jobs at the table, and pay them for their time.</p></div>
+        <div class="item"><h4>3. Follow through</h4><p>Paste the summary into the agenda, give every action an owner, and book the next test before the term ends.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -478,28 +538,27 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
   <div class="wrap stack">
     <h2 class="boxed sky" id="sources-h">References</h2>
     <ul class="refs">
-      <li>Anthropic. (n.d.). <i>Pricing</i>. Retrieved November 6, 2026, from https://claude.com/pricing</li>
-      <li>Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., &amp; Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. <i>Proceedings of the National Academy of Sciences, 122</i>(26), Article e2422633122. https://doi.org/10.1073/pnas.2422633122</li>
-      <li>Buchanan, R. (2001). Design research and the new learning. <i>Design Issues, 17</i>(4), 3–23. https://doi.org/10.1162/desi.2001.17.issue-4</li>
-      <li>Canadian University Survey Consortium. (2026). <i>2026 middle-years students survey</i>. https://cusc-ccreu.ca/wordpress/?download=4830&amp;lang=en&amp;tmstv=1794010747</li>
+      <li>Anthropic. (n.d.). <i>Pricing</i>. Claude. Retrieved November 26, 2026, from <a href="https://claude.com/pricing">https://claude.com/pricing</a></li>
+      <li>Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., &amp; Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. <i>Proceedings of the National Academy of Sciences, 122</i>(26), Article e2422633122. <a href="https://doi.org/10.1073/pnas.2422633122">https://doi.org/10.1073/pnas.2422633122</a></li>
+      <li>Buchanan, R. (2001). Design research and the new learning. <i>Design Issues, 17</i>(4), 3–23. <a href="https://doi.org/10.1162/07479360152681056">https://doi.org/10.1162/07479360152681056</a></li>
+      <li>Canadian University Survey Consortium. (2026). <i>2026 middle-years students survey</i>. <a href="https://cusc-ccreu.ca/wordpress/?download=4830&amp;lang=en">https://cusc-ccreu.ca/wordpress/?download=4830&amp;lang=en</a></li>
       <li>Criado Perez, C. (2019). <i>Invisible women: Data bias in a world designed for men</i>. Abrams Press.</li>
-      <li>Dzombak, R., Mehta, C., Mehta, K., &amp; Bilén, S. G. (2014). The relevance of systems thinking in the quest for multifinal social enterprises. <i>Systemic Practice and Action Research, 27</i>(6), 593–606. https://doi.org/10.1007/s11213-013-9313-9</li>
+      <li>Dzombak, R., Mehta, C., Mehta, K., &amp; Bilén, S. G. (2014). The relevance of systems thinking in the quest for multifinal social enterprises. <i>Systemic Practice and Action Research, 27</i>(6), 593–606. <a href="https://doi.org/10.1007/s11213-013-9313-9">https://doi.org/10.1007/s11213-013-9313-9</a></li>
       <li>Escobar, A. (2018). <i>Designs for the pluriverse: Radical interdependence, autonomy, and the making of worlds</i>. Duke University Press.</li>
-      <li>Irwin, T., Kossoff, G., &amp; Tonkinwise, C. (2022). <i>The Transition Design framework</i>. Transition Design Seminar 2022. https://transitiondesignseminarcmu.net/the-transition-design-framework/</li>
-      <li>Manzini, E. (2013). Resilient systems and sustainable qualities: Small, local, open and connected: An emerging scenario. <i>Current, 4</i>. https://current.ecuad.ca/resilient-systems-and-sustainable-qualities</li>
-      <li>Meadows, D. H. (1999). <i>Leverage points: Places to intervene in a system</i>. Sustainability Institute. https://donellameadows.org/wp-content/userfiles/Leverage_Points.pdf</li>
-      <li>Microsoft Design. (2016). <i>Inclusive Microsoft design</i>. Microsoft. https://www.microsoft.com/design/inclusive/</li>
-      <li>Norman, D. (2022, February 26). <i>Humanity-centered versus human-centered design</i>. jnd.org. https://jnd.org/humanity-centered-versus-human-centered-design/</li>
-      <li>Scharmer, O., &amp; Presencing Institute. (2019). <i>4.0 lab: Reinventing the future of education, food, health, finance and our economy</i>. https://www.presencing.org/files/4.0-lab/4.0-Lab-Overview.pdf</li>
-      <li>Stephenson, R., &amp; Armstrong, C. (2026). <i>Student generative AI survey 2026</i> (HEPI Report 199). Higher Education Policy Institute. https://www.hepi.ac.uk/wp-content/uploads/2026/03/HEPI-Report-199-Gen-AI-Survey-2026.pdf</li>
-      <li>Tishcoff, R., Agoe, E., Isik, M., &amp; MacFarlane, A. (2024). <i>Using generative AI to make learning more accessible: Insights from Ontario PSE students and staff</i>. Higher Education Quality Council of Ontario. https://heqco.ca/wp-content/uploads/2024/11/GenAI-Report-FORMATTED-EN.pdf</li>
-      <li>University of Waterloo. (n.d.-a). <i>Module 1, 1a: Context of design</i> [Course module]. BET 360: Design Framework for Social Venture.</li>
-      <li>University of Waterloo. (n.d.-b). <i>Module 1, 1b: Where does social impact fit in?</i> [Course module]. BET 360: Design Framework for Social Venture.</li>
-      <li>University of Waterloo. (n.d.-c). <i>Module 2, 2b: From human-centred to humanity-centred design</i> [Course module]. BET 360: Design Framework for Social Venture.</li>
-      <li>University of Waterloo. (n.d.-d). <i>Module 3, 3a: Systems thinking</i> [Course module]. BET 360: Design Framework for Social Venture.</li>
-      <li>University of Waterloo. (n.d.-e). <i>Module 3, 3b: Applications of systems thinking</i> [Course module]. BET 360: Design Framework for Social Venture.</li>
-      <li>University of Waterloo. (n.d.-f). <i>Module 4, 4a: Design for transitions</i> [Course module]. BET 360: Design Framework for Social Venture.</li>
-      <li>University of Waterloo. (n.d.-g). <i>Module 5, 5a: Inclusive design</i> [Course module]. BET 360: Design Framework for Social Venture.</li>
+      <li>Irwin, T., Kossoff, G., &amp; Tonkinwise, C. (2022). <i>The Transition Design framework</i>. Transition Design Seminar 2022. <a href="https://transitiondesignseminarcmu.net/the-transition-design-framework/">https://transitiondesignseminarcmu.net/the-transition-design-framework/</a></li>
+      <li>Manzini, E. (2013). Resilient systems and sustainable qualities: Small, local, open and connected: An emerging scenario. <i>Current, 4</i>. <a href="https://current.ecuad.ca/resilient-systems-and-sustainable-qualities">https://current.ecuad.ca/resilient-systems-and-sustainable-qualities</a></li>
+      <li>Meadows, D. H. (1999). <i>Leverage points: Places to intervene in a system</i>. Sustainability Institute. <a href="https://donellameadows.org/wp-content/userfiles/Leverage_Points.pdf">https://donellameadows.org/wp-content/userfiles/Leverage_Points.pdf</a></li>
+      <li>Microsoft Design. (2016). <i>Inclusive Microsoft design</i>. Microsoft. <a href="https://www.microsoft.com/design/inclusive/">https://www.microsoft.com/design/inclusive/</a></li>
+      <li>Norman, D. (2022, February 26). <i>Humanity-centered versus human-centered design</i>. jnd.org. <a href="https://jnd.org/humanity-centered-versus-human-centered-design/">https://jnd.org/humanity-centered-versus-human-centered-design/</a></li>
+      <li>Stephenson, R., &amp; Armstrong, C. (2026). <i>Student generative AI survey 2026</i> (HEPI Report 199). Higher Education Policy Institute. <a href="https://www.hepi.ac.uk/wp-content/uploads/2026/03/HEPI-Report-199-Gen-AI-Survey-2026.pdf">https://www.hepi.ac.uk/wp-content/uploads/2026/03/HEPI-Report-199-Gen-AI-Survey-2026.pdf</a></li>
+      <li>Tishcoff, R., Agoe, E., Isik, M., &amp; MacFarlane, A. (2024). <i>Using generative AI to make learning more accessible: Insights from Ontario PSE students and staff</i>. Higher Education Quality Council of Ontario. <a href="https://heqco.ca/wp-content/uploads/2024/11/GenAI-Report-FORMATTED-EN.pdf">https://heqco.ca/wp-content/uploads/2024/11/GenAI-Report-FORMATTED-EN.pdf</a></li>
+      <li>University of Waterloo. (n.d.‑a). <i>Module 1, 1a: Context of design</i> [Course module]. BET 360: Design Frameworks for Social Ventures.</li>
+      <li>University of Waterloo. (n.d.‑b). <i>Module 1, 1b: Where does social impact fit in?</i> [Course module]. BET 360: Design Frameworks for Social Ventures.</li>
+      <li>University of Waterloo. (n.d.‑c). <i>Module 2, 2b: From human-centred to humanity-centred design</i> [Course module]. BET 360: Design Frameworks for Social Ventures.</li>
+      <li>University of Waterloo. (n.d.‑d). <i>Module 3, 3a: Systems thinking</i> [Course module]. BET 360: Design Frameworks for Social Ventures.</li>
+      <li>University of Waterloo. (n.d.‑e). <i>Module 3, 3b: Applications of systems thinking</i> [Course module]. BET 360: Design Frameworks for Social Ventures.</li>
+      <li>University of Waterloo. (n.d.‑f). <i>Module 4, 4a: Design for transitions</i> [Course module]. BET 360: Design Frameworks for Social Ventures.</li>
+      <li>University of Waterloo. (n.d.‑g). <i>Module 5, 5a: Inclusive design</i> [Course module]. BET 360: Design Frameworks for Social Ventures.</li>
     </ul>
     <p class="note">The scenario in Step 1 is illustrative. Usage limits and prices differ between AI tools and change over time.</p>
   </div>
@@ -517,14 +576,14 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
     { id: "what", q: "What is the lac operon?", a: "It is a set of three genes in E. coli that sit side by side and are switched on together. They make the proteins the cell needs to take in lactose and break it down." },
     { id: "off", q: "What keeps it switched off?", a: "A repressor protein. It binds a stretch of DNA called the operator, just ahead of the genes, and blocks RNA polymerase from reading them." },
     { id: "on", q: "How does lactose switch it on?", a: "Some lactose is converted to allolactose. Allolactose binds the repressor and changes its shape, so the repressor lets go of the operator. The genes can now be read." },
-    { id: "glucose", q: "Why does glucose matter?", a: "The cell prefers glucose. When glucose runs low, a signal molecule called cAMP builds up. cAMP joins a protein called CAP, and together they help RNA polymerase bind. Without that help, expression stays weak." },
-    { id: "both", q: "What happens when both sugars are present?", a: "Lactose removes the repressor, but glucose keeps cAMP low, so CAP gives no help. The operon is expressed only weakly, and the cell uses the glucose first." },
     { id: "genes", q: "What do lacZ, lacY and lacA do?", a: "lacZ makes β-galactosidase, which splits lactose. lacY makes permease, which brings lactose into the cell. lacA makes a transacetylase whose role is less clear." },
-    { id: "iptg", q: "The practice exam mentions IPTG. What is it?", a: "IPTG is a lab-made inducer. Like allolactose it removes the repressor, but the cell cannot break it down, so the operon stays switched on." }
+    { id: "iptg", q: "The practice exam mentions IPTG. What is it?", a: "IPTG is a lab-made inducer. Like allolactose it removes the repressor, but the cell cannot break it down, so the operon stays switched on." },
+    { id: "glucose", q: "Why does glucose matter?", a: "The cell prefers glucose. When glucose runs low, a signal molecule called cAMP builds up. cAMP joins a protein called CAP, and together they help RNA polymerase bind. Without that help, expression stays weak." },
+    { id: "both", q: "What happens when both sugars are present?", a: "Lactose removes the repressor, but glucose keeps cAMP low, so CAP gives no help. The operon is expressed only weakly, and the cell uses the glucose first." }
   ];
   var RULES = "You are an AI study tutor in a short role-play. A first-year university student is studying late at night for a biology midterm on the lac operon in E. coli. The student's notes already say that the lac operon is three genes (lacZ, lacY, lacA) switched on and off together, that a repressor keeps them off without lactose and lets go when lactose is present, and that glucose matters in a way the student did not catch. Build on those notes. Reply to the student's latest message accurately and clearly in at most 70 words of plain text, with no Markdown, headings or lists. Explain one idea at a time and answer only what was asked. If a message is not about studying, steer back to the lac operon in one sentence.";
-  var HINT_SCRIPTED = "Tap a question below to ask the tutor. The replies are scripted for this demo. Keep an eye on the message counter.";
-  var HINT_LIVE = "Type your own question or tap a suggestion. This tutor is live and answers through your Claude account. Keep an eye on the message counter.";
+  var HINT_SCRIPTED = "Choose a question below to ask the tutor. The replies are scripted for this demo. Keep an eye on the message counter.";
+  var HINT_LIVE = "Type your own question or choose a suggestion. This tutor is live and answers through your Claude account. Keep an eye on the message counter.";
   var MAX = 5, START_MIN = 23 * 60 + 40, STEP_MIN = 7;
   var used = [], turns = [], count = 0, live = null, busy = false;
 
@@ -551,7 +610,7 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
     if (h) h.textContent = live ? HINT_LIVE : HINT_SCRIPTED;
     var pips = $("pips");
     pips.textContent = "";
-    pips.setAttribute("aria-label", left + " free messages left");
+    pips.setAttribute("aria-label", left + (left === 1 ? " message" : " messages") + " left today");
     for (var i = 0; i < MAX; i++) {
       var s = document.createElement("span");
       s.className = "pip" + (i >= left ? " used" : "");
@@ -560,7 +619,7 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
     $("ask-form").hidden = !live;
     $("ask-input").disabled = busy;
     $("ask-send").disabled = busy;
-    $("asks-label").textContent = live ? "Or tap a suggestion" : "Ask the tutor";
+    $("asks-label").textContent = live ? "Or choose a suggestion" : "Ask the tutor";
     var chips = $("chips");
     chips.textContent = "";
     PROMPTS.forEach(function (p) {
@@ -579,6 +638,9 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
     if (count >= MAX) {
       var first = $("limit").querySelector(".choice");
       if (first) first.focus();
+    } else if (!live) {
+      var next = $("chips").querySelector(".chip");
+      if (next) next.focus({ preventScroll: true });
     }
   }
   function ask(text, p) {
@@ -616,7 +678,7 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
         counted();
       } else {
         bubble.className = "msg hint";
-        bubble.textContent = "The live tutor is not available in this view. Tap one of the questions below instead.";
+        bubble.textContent = "The live tutor is not available in this view. Choose one of the questions below instead.";
         renderSim();
       }
     });
@@ -643,6 +705,7 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
     add("hint", "").id = "hint";
     Array.prototype.forEach.call(document.querySelectorAll(".choice"), function (b) { b.setAttribute("aria-pressed", "false"); });
     Array.prototype.forEach.call(document.querySelectorAll(".outcome"), function (o) { o.hidden = true; });
+    $("reveal").hidden = true;
     renderSim();
   });
   renderSim();
@@ -655,7 +718,7 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
   /* ---------- Step 2: the check ---------- */
   var AREAS = [
     { id: "finish", name: "Enough to finish", concept: "Market failure",
-      why: "Free limits exist to move heavy users onto paid plans. Students who need the most help reach them first, and the market has no reason to serve those who cannot pay (University of Waterloo, n.d.-b).",
+      why: "Free limits exist to move heavy users onto paid plans. Students who need the most help reach them first, and the market has no reason to serve those who cannot pay (University of Waterloo, n.d.‑b).",
       qs: [
         { id: "q1", text: "Can a student complete a full study session, such as a practice set, on the campus tool without hitting a usage limit?",
           order: "Product", act: "Ask the vendor for limit data, and negotiate limits sized to a full study session instead of a message count." },
@@ -663,7 +726,7 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
           order: "Service", act: "Set aside a top-up pool that students draw on by self-declaration, with no forms about income." }
       ] },
     { id: "skill", name: "Knowing how", concept: "Systems thinking: interdependence",
-      why: "An account does not come with the skill to use it. In an Ontario survey, 40% of the 109 students who did not use AI said they were unsure how to (Tishcoff et al., 2024). The parts of a system depend on each other (Dzombak et al., 2014). Access and skill grow together or fall behind together.",
+      why: "An account does not come with the skill to use it. In an Ontario survey, 40% of the 109 students who did not use AI said they were unsure how to (Tishcoff et al., 2024). The parts of a system depend on each other (Dzombak et al., 2014; University of Waterloo, n.d.‑d). Access and skill grow together or fall behind together.",
       qs: [
         { id: "q3", text: "Do students get hands-on help with using the tool to study, for example at the library or in a first-year course?",
           order: "Service", act: "Run drop-in sessions where library staff help students try the tool on a real practice question." },
@@ -671,7 +734,7 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
           order: "Communication", act: "Add a standard AI-use line to the course outline template so that no student has to guess." }
       ] },
     { id: "routes", name: "More than one route", concept: "Manzini: resilient systems · Equifinality",
-      why: "A system with several small, local and connected sources of help keeps working when one of them fails (Manzini, 2013). Equifinality means the same goal can be reached through different channels (Dzombak et al., 2014). A student's goal is to understand the material, and an AI subscription is only one channel.",
+      why: "A system with several small, local and connected sources of help keeps working when one of them fails (Manzini, 2013). Equifinality means the same goal can be reached through different channels (Dzombak et al., 2014; University of Waterloo, n.d.‑d). A student's goal is to understand the material, and an AI subscription is only one channel.",
       qs: [
         { id: "q5", text: "When a student hits a limit late at night, is another form of support open?",
           order: "Service", act: "Map what is open after 10 PM. Fill the gap with peer tutoring, recorded walkthroughs or an open-source model hosted on campus." },
@@ -679,7 +742,7 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
           order: "System", act: "Keep at least one option the university controls, so that no single vendor decides who gets help." }
       ] },
     { id: "voice", name: "Student voice", concept: "Humanity-centred design · Holism",
-      why: "Companies set the price, universities choose the tool and instructors set the rules. The students affected most have the least say. Humanity-centred design asks us to design with the community (Norman, 2022; University of Waterloo, n.d.-c). A system cannot be understood as a whole when the community is left out of its decisions (Dzombak et al., 2014).",
+      why: "Companies set the price, universities choose the tool and instructors set the rules. The students affected most have the least say. Humanity-centred design asks us to design with the community (Norman, 2022; University of Waterloo, n.d.‑c). A system cannot be understood as a whole when the community is left out of its decisions (Dzombak et al., 2014).",
       qs: [
         { id: "q7", text: "Were students with limited financial resources involved before the tool was chosen, and not only surveyed afterwards?",
           order: "System", act: "Form a student panel before the next renewal, with seats for students on financial aid and students who work." },
@@ -687,10 +750,10 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
           order: "Service", act: "Pay panel members, and open an anonymous channel for concerns about cost." }
       ] },
     { id: "measure", name: "What you measure", concept: "Systems thinking: regulation and leverage points",
-      why: "Regulation means building feedback into a system so that it keeps working toward its goal (Dzombak et al., 2014; University of Waterloo, n.d.-d). Login counts are feedback about activity. They say nothing about whether a student could finish.",
+      why: "Regulation means building feedback into a system so that it keeps working toward its goal (Dzombak et al., 2014; University of Waterloo, n.d.‑d). Login counts are feedback about activity. They say nothing about whether a student could finish.",
       qs: [
         { id: "q9", text: "Do you track whether students finish their study tasks, and not only how many log in?",
-          order: "System", act: "Add one question to an existing student survey: “Last time you studied with AI, could you finish what you set out to do?” Report the answers separately for students with financial need." },
+          order: "System", act: "Add one question to an existing student survey: \"Last time you studied with AI, could you finish what you set out to do?\" Report the answers separately for students with financial need." },
         { id: "q10", text: "Does the renewal decision depend on that evidence?",
           order: "System", act: "Write task completion into the renewal criteria. This is the leverage point that gives every other action a reason to happen." }
       ] },
@@ -707,6 +770,10 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
   var SCORE = { yes: 2, partly: 1, no: 0, unknown: 0 };
   var answers = {};
   try { answers = JSON.parse(localStorage.getItem("midnight-test-answers") || "{}") || {}; } catch (e) { answers = {}; }
+  /* The date of the last answer is kept with the answers, so a saved result really does expire. */
+  var testedAt = null;
+  try { var t0 = new Date(localStorage.getItem("midnight-test-tested") || ""); if (!isNaN(t0.getTime())) testedAt = t0; } catch (e) {}
+  var doneOnce = Object.keys(answers).length === 12;
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -735,8 +802,16 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
         if (answers[q.id] === o[0]) inp.checked = true;
         inp.addEventListener("change", function () {
           answers[q.id] = o[0];
-          try { localStorage.setItem("midnight-test-answers", JSON.stringify(answers)); } catch (e) {}
+          testedAt = new Date();
+          try {
+            localStorage.setItem("midnight-test-answers", JSON.stringify(answers));
+            localStorage.setItem("midnight-test-tested", testedAt.toISOString());
+          } catch (e) {}
           renderResult();
+          if (Object.keys(answers).length === 12 && !doneOnce) {
+            doneOnce = true;
+            document.querySelector(".result").scrollIntoView({ block: "start" });
+          }
         });
         lab.appendChild(inp);
         lab.appendChild(el("span", null, o[1]));
@@ -777,8 +852,8 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   function fmt(d) { return MONTHS[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); }
   function dates() {
-    var now = new Date(), next = new Date(now.getFullYear(), now.getMonth() + 4, now.getDate());
-    return { tested: fmt(now), retest: fmt(next) };
+    var base = testedAt || new Date(), next = new Date(base.getFullYear(), base.getMonth() + 4, base.getDate());
+    return { tested: fmt(base), retest: fmt(next), expired: new Date() > next };
   }
   var LABEL = { ok: "In place", warn: "Partly", bad: "Gap", open: "Not answered" };
 
@@ -794,7 +869,7 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
       var d = dates();
       ex.textContent = "";
       ex.appendChild(document.createTextNode("Tested " + d.tested + ". "));
-      ex.appendChild(el("b", null, "This result expires. Test again by " + d.retest + "."));
+      ex.appendChild(el("b", null, d.expired ? "This result expired on " + d.retest + ". Run the check again." : "This result expires. Test again by " + d.retest + "."));
     }
     var m = $("meters");
     m.textContent = "";
@@ -812,7 +887,7 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
     var u = $("unknown");
     u.hidden = r.unknown === 0;
     if (r.unknown > 0) {
-      u.textContent = "You answered “We don't know” " + r.unknown + (r.unknown === 1 ? " time" : " times") + ". That is a finding in itself. The system has no feedback on " + (r.unknown === 1 ? "this point" : "these points") + ", so it cannot correct itself.";
+      u.textContent = "You answered \"We don't know\" " + r.unknown + (r.unknown === 1 ? " time" : " times") + ". That is a finding in itself. The system has no feedback on " + (r.unknown === 1 ? "this point" : "these points") + ", so it cannot correct itself.";
     }
     var list = $("actions");
     list.textContent = "";
@@ -829,10 +904,10 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
     var r = compute();
     var lines = ["THE MIDNIGHT TEST: campus AI licence equity check", ""];
     lines.push(r.verdict ? r.verdict.text + " (score " + r.total + " of 24)" : "Check in progress: " + r.answered + " of 12 questions answered.");
-    if (r.done) { var d = dates(); lines.push("Tested " + d.tested + ". This result expires: test again by " + d.retest + "."); }
+    if (r.done) { var d = dates(); lines.push("Tested " + d.tested + ". " + (d.expired ? "This result expired on " + d.retest + ". Run the check again." : "This result expires: test again by " + d.retest + ".")); }
     lines.push("");
     r.rows.forEach(function (row) { lines.push("- " + row.name + ": " + LABEL[row.state] + (row.state === "open" ? "" : " (" + row.score + " of 4)")); });
-    if (r.unknown > 0) { lines.push(""); lines.push("Answered \"We don't know\": " + r.unknown + ". These points have no feedback loop yet."); }
+    if (r.unknown > 0) { lines.push(""); lines.push("Answered \"We don't know\": " + r.unknown + ". " + (r.unknown === 1 ? "This point has" : "These points have") + " no feedback loop yet."); }
     if (r.acts.length) {
       lines.push(""); lines.push("Actions before renewal:");
       r.acts.forEach(function (a, i) { lines.push((i + 1) + ". [" + a.area + "] " + a.act); });
@@ -850,7 +925,15 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
       navigator.clipboard.writeText(text).then(function () { state.textContent = "Copied."; }, fallback);
     } else { fallback(); }
   });
+  $("clear").addEventListener("click", function () {
+    answers = {}; testedAt = null; doneOnce = false;
+    try { localStorage.removeItem("midnight-test-answers"); localStorage.removeItem("midnight-test-tested"); } catch (e) {}
+    Array.prototype.forEach.call(form.querySelectorAll("input[type=radio]"), function (i) { i.checked = false; });
+    $("copy-state").textContent = "";
+    renderResult();
+  });
   renderResult();
 })();
 </script>
-</body></html>
+</body>
+</html>
